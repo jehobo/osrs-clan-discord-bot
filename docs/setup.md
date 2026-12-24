@@ -90,8 +90,8 @@ copy its ID. Create what you don't have yet and put the IDs in `.env`:
 | Rank requests | `RANKUP_CHANNEL_ID` |
 | General chat | `GENERAL_CHANNEL_ID` |
 
-Leave a channel empty if you don't use that part. Private channels need the bot added to them. In Server Settings,
-**Roles**, drag the bot's role above every role it hands out.
+Leave a channel empty if you don't use that part. The server, the Staff role, the role for new members and the
+application category are always required. Private channels need the bot added to them. In Server Settings, **Roles**, drag the bot's role above every role it hands out.
 
 ## 4. Google Sheet
 
