@@ -6,9 +6,35 @@ You need:
 - a Google account
 - a [Wise Old Man](https://wiseoldman.net) group for your clan
 - Python 3.12, or Docker if you only run the bot on a server ([hosting.md](hosting.md))
+- a machine that stays on, such as a Raspberry Pi, a home server or a VPS (your own PC is fine for trying it out)
 
 Try it on a private test server first. The bot kicks people who leave the Wise Old Man group, so you want to see it
 work before it runs in your real server. You can also start with parts of it switched off (`FEATURES_OFF` in `.env`).
+
+## Decide first
+
+The example values come from one clan. Settle these with your staff before you fill anything in:
+
+| Decide | Where it goes |
+|---|---|
+| What earns points, how many, and the caps | Point Rules and Learner Caps tabs |
+| Your ranks, and what each one needs | Ranks tab |
+| Who checks each requirement: the bot on the hiscores, or Staff on a screenshot | see [Your ranks](#5-your-ranks) |
+| Which ranks the bot may give by itself | Ranks tab, `automatic` |
+| Which ranks only Staff hand out | `HAND_RANKS` in `.env` |
+| Who changes ranks in game after an approval (the bot can't) | your Staff |
+| Boss of the Week: drops, kill count or both, and what they're worth | BoTW Drops and BoTW Thresholds tabs |
+| Skill of the Week: skills, XP targets and the reward | SoTW Rotation tab, `sotw_points` in Point Rules |
+| Entry requirements | Requirements tab |
+| Who reviews submissions | the people with the Staff role |
+
+For Boss of the Week, a drop is a row with the item and its points. A kill count reward is a row with an item such as
+`25 KC`: everyone who reaches it that week gets the points, without submitting anything. Members' BoTW points then count
+towards the thresholds, which pay out clan points. With only a kill count reward the points work, but the weekly
+announcement still talks about drops and a password; change that text in `announcement` in `clanbot/weekly.py`.
+
+If your clan works differently from the forms and calculations in the bot, you have to change the code. The list in
+[AGENTS.md](../AGENTS.md#fitting-it-to-a-clan-what-to-change) says where.
 
 ## 1. Get the code
 
@@ -91,7 +117,8 @@ copy its ID. Create what you don't have yet and put the IDs in `.env`:
 | General chat | `GENERAL_CHANNEL_ID` |
 
 Leave a channel empty if you don't use that part. The server, the Staff role, the role for new members and the
-application category are always required. Private channels need the bot added to them. In Server Settings, **Roles**, drag the bot's role above every role it hands out.
+application category are always required. Private channels need the bot added to them. In Server Settings, **Roles**, drag
+the bot's role above every role it hands out.
 
 ## 4. Google Sheet
 

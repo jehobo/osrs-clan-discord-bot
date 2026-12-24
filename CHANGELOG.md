@@ -22,7 +22,8 @@ make the Staff role mentionable). `/clan-staff maintenance run-nightly` is now `
 - **Template sheet**: the example ranks were in row 1001 and below, where the Points tab couldn't find them. They now start
   in row 2.
 - **Documentation**: a shorter README, with the setup, hosting and commands in `docs/`. The list of Discord permissions
-  was incomplete, and there is an invite link with all of them.
+  was incomplete, and there is an invite link with all of them. The README and the setup guide say what your clan has to
+  decide before you start.
 
 ## 1.3.0 (2026-11-24)
 - **Switch parts off**: new `.env` setting `FEATURES_OFF` (`applications`, `points`, `weekly`, `ranks`,

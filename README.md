@@ -9,6 +9,10 @@ Deny. Everything is stored in a Google Sheet that you own.
 
 You host it yourself, for one clan per bot. It runs fine on a Raspberry Pi and needs no database or open ports.
 
+> [!IMPORTANT]
+> This bot was built for one clan, and its way of working is that clan's. It won't fit yours out of the box. Read
+> [Before you start](#before-you-start) first: you need a machine to run it on, and some decisions from your clan.
+
 [Setup](docs/setup.md) · [Hosting](docs/hosting.md) · [Commands](docs/commands.md) · [Changelog](CHANGELOG.md)
 
 ## What it does
@@ -42,6 +46,33 @@ Screenshot:
 With the example rules (1 point per 1m) this gives falador finn 85 PvM points and the others 21 each, once Staff approve
 it.
 
+## Before you start
+
+**You need somewhere to run it.** The bot only works while it's running, so it needs a machine that is always on: a
+Raspberry Pi, a home server or a small VPS. Nobody hosts it for you. Someone in your clan has to install it, update it
+and look at the log when something breaks.
+
+**You need to customise it.** The ranks, points, requirements and texts in this repository are examples from one clan. Some
+choices are in the code too: the submission forms, two kinds of points (PvM and Community), loot only counting when it's
+split between clan members, and Boss of the Week giving the receiver full points and the team half. Changing those means
+changing Python, by yourself or with an AI agent.
+
+**Your clan needs to decide how it works.** The bot carries out your rules, it doesn't come up with them. Agree on these
+with your staff first:
+
+- Points: what earns them, how many, and whether you want points at all.
+- Ranks: which ones you have and what each one needs.
+- Rank checks: what the bot may check on the hiscores, what staff check on a screenshot, which ranks the bot may give by
+  itself, and who changes the rank in game. The bot can't do that last one.
+- Boss of the Week: whether it's about drops, kill count or both, which bosses and drops count, and what they're worth.
+  Anything else, such as fastest times, isn't built in.
+- Skill of the Week: the skills, the XP target for each and the reward.
+- Applications: the entry requirements, and whether you do trials.
+- Staff: who reviews submissions. Every drop and rank request waits for a person to approve it.
+
+[docs/setup.md](docs/setup.md#decide-first) shows where each answer goes. If you don't use a part, turn it off with
+`FEATURES_OFF`.
+
 ## Getting started
 
 Follow [docs/setup.md](docs/setup.md). You need a Discord server, a Google account and a Wise Old Man group. Most of the
@@ -67,7 +98,7 @@ yourself, not into the chat.
 | Staff guides, points info and application text | `docs/discord/` |
 | Submission forms and calculations | the code; see [AGENTS.md](AGENTS.md#fitting-it-to-a-clan-what-to-change) |
 
-The example rules suit a PvM clan with a points system. The bot only speaks English, and weekly events follow the
+The bot only speaks English, and weekly events follow the
 Wednesday game update in UK time.
 
 ## Your data

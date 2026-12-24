@@ -67,8 +67,17 @@ end up in the chat, tell them to reset it. Never commit `.env` or `secrets/`.
    - the clan name and the command name they want
    - a test server or the real one (recommend a test server first)
    - which parts they want: applications, points, ranks, weekly events. Turn the rest off with `FEATURES_OFF`
-   - their full rank ladder and what each rank needs (see "Ranks: every clan sets its own")
-   - the entry requirements and point values
+   - where it will run. It needs a machine that is always on (Raspberry Pi, home server, VPS)
+   - their points system: what earns points, how many, the caps, or no points at all
+   - their full rank ladder and what each rank needs (see "Ranks: every clan sets its own"), who checks each requirement
+     (bot or Staff), which ranks the bot may give by itself, and who changes ranks in game
+   - Boss of the Week: drops, kill count or both, which bosses, what they're worth, and the thresholds
+   - Skill of the Week: the skills, the XP targets and the reward
+   - the entry requirements
+
+   The values in the template, the forms and `docs/discord/` come from one clan. Don't present them as defaults that fit.
+   If the user hasn't decided something, help them choose or turn that part off; don't fill in the example value. Compare
+   their answers with what the bot can do, and say up front what needs a code change.
 2. Go through docs/setup.md steps 1 to 6. Never invent an ID, and don't guess which channel an ID belongs to.
 3. Give the user the rows for the yellow tabs of the sheet as tables they can paste. You can't edit their sheet.
 4. Run `python tools/check_setup.py` after steps 2, 4 and 6. It only reads. It needs every required setting in `.env`, so
