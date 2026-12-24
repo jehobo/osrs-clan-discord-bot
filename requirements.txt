@@ -1,0 +1,9 @@
+discord.py==2.7.1
+# imported by the bot directly (also pulled in by the packages above): pinned too
+aiohttp==3.14.5
+google-auth==2.62.0
+requests==2.34.2
+gspread==6.2.1
+python-dotenv==1.2.4
+# time zone data for the UK game-update time (the slim Docker image has none)
+tzdata==2026.6

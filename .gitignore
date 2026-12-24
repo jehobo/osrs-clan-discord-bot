@@ -1,0 +1,11 @@
+# Secrets – never commit these
+.env
+secrets/
+*service-account*.json
+# message ids of the published Discord docs (per server)
+docs/discord/published.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/

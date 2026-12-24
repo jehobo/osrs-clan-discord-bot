@@ -1,0 +1,21 @@
+# One copy of this folder per instance (e.g. ~/clanbot for testing, ~/clanbot-live for the real server), each with
+# its own .env and secrets/. BOT_NAME and INSTANCE in .env name the image and the container, so two instances on the
+# same machine never use each other's image: clanbot-test / clanbot-live.
+name: ${BOT_NAME:-clanbot}-${INSTANCE:-test}
+services:
+  bot:
+    build: .
+    image: ${BOT_NAME:-clanbot}-${INSTANCE:-test}
+    container_name: ${BOT_NAME:-clanbot}-${INSTANCE:-test}
+    restart: unless-stopped
+    # settings from .env (never baked into the image)
+    env_file: .env
+    environment:
+      GOOGLE_SERVICE_ACCOUNT_FILE: /run/secrets/service-account.json
+    volumes:
+      - ./secrets/service-account.json:/run/secrets/service-account.json:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
